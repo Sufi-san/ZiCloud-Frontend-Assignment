@@ -27,7 +27,7 @@ export default function ChatWindow() {
         <div className="w-[55%] h-full px-14 border-r-[1.2px] border-[#E7E7ED]">
             <div className="flex justify-center items-center gap-3 h-[20%] w-full">
                 <img src={osloIcon} />
-                <div className="text-4xl">Oslo chat</div>
+                <div className="text-[clamp(20px,2.2vw,32px)]">Oslo chat</div>
             </div>
             <div className="h-[60%] overflow-y-auto" ref={messageContainerRef}>
                 <MessageHistory chatMessages={chatMessages}/>

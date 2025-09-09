@@ -74,10 +74,10 @@ export default function Header({
                 </ul>
             
 
-            <div className="font-semibold text-[clamp(12px,1vw,18px)]">
+            <div className="font-semibold text-[clamp(10px,1vw,18px)]">
                 <div className="flex gap-[clamp(12px,2vw,32px)]">
                     <button className="text-[#4F4F4F] text-[clamp(14px,1vw,16px)] cursor-pointer">Save</button>
-                    <button className="px-[clamp(12px,1.5vw,24px)] py-[clamp(6px,1vw,12px)] bg-gradient-to-r from-[#FFE74E] to-[#FFA81C] text-white rounded-md cursor-pointer">
+                    <button className="px-[clamp(10px,1.2vw,24px)] py-[clamp(4px,1vw,12px)] bg-gradient-to-r from-[#FFE74E] to-[#FFA81C] text-white rounded-md cursor-pointer">
                         Make Campaign
                     </button>
                 </div>

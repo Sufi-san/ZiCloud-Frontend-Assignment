@@ -32,27 +32,41 @@ const prospectProfileFields = [
     },
 ];
 
+const advancedFilterFields = [
+  {
+    field: "Company names to exclude",
+    placeholder: "Select companies",
+    options: ["Google", "Amazon", "Infosys", "TCS"],
+  },
+  {
+    field: "Company names",
+    placeholder: "Select companies",
+    options: ["Microsoft", "Accenture", "Wipro", "IBM"],
+  },
+];
+
 
 export default function FilterPanel() {
     return (
         <Scrollbar
             style={{ width: "45%" }}
-            trackYProps={{ style: { width: "1.8%", height: "52%", borderRadius: "100px", marginRight: "2.2%", marginTop: "23%"} }}
+            trackYProps={{ style: { width: "clamp(6px,0.6vw,12px)", height: "52%", borderRadius: "100px", marginRight: "clamp(6px,1vw,12px)", marginTop: "18%"} }}
         >
-            <div className="flex flex-col gap-10 py-14 px-10">
+            <div className="flex flex-col gap-[clamp(12px,3.4vh,56px)] py-[clamp(12px,2vh,40px)] px-[clamp(12px,1.8vw,50px)]">
                 <div>
-                    <div className="font-medium text-3xl mb-2">
+                    <div className="font-medium text-[clamp(20px,2.2vw,36px)] mb-[clamp(6px,1vh,12px)]">
                         Let’s define your
                         <span className="text-transparent bg-gradient-to-r from-[#FFC835] to-[#FFA81C] bg-clip-text ml-2">
                             targets
                         </span>
                     </div>
-                    <div className="text-[#6F6F6F] mb-1">
+                    <div className="text-[#6F6F6F] text-[clamp(13px,1vw,16px)] mb-[clamp(6px,1vh,8px)]">
                         Focus on the most relevant fields to shape your ICP — all fields are optional
                     </div>
                 </div>
                 <FilterOptions title="Company Profile" fieldData={companyProfileFields} />
                 <FilterOptions title="Prospect Profile" fieldData={prospectProfileFields} />
+                <FilterOptions title="Advanced Filters" fieldData={advancedFilterFields} />
             </div>
         </Scrollbar>
     )

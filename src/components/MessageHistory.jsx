@@ -18,7 +18,7 @@ const UserMessage = ({ message }) => (
 
 export default function MessageHistory({ chatMessages }) {
     return (
-        <div className="flex flex-col gap-10 text-[18px] px-4 font-medium">
+        <div className="flex flex-col gap-[clamp(10px,1.5vh,24px)] text-[clamp(14px,1.2vw,18px)] px-[clamp(8px,1vw,16px)] font-medium">
             {chatMessages.map(({ from, message }, index) => (
                 from === "user" ?
                     <UserMessage key={index} message={message} /> :

@@ -11,10 +11,10 @@ export default function ChatInput({onMessageSubmit}) {
     return (
         <div className={`flex rounded-xl ${conditionalBorderStyle} w-full h-14 shadow-[12px_16px_27px_rgba(55,59,114,0.06)]`}>
             <div className="flex items-center justify-center w-1/12">
-                <Search sx={{ color: "#BCB9DB", fontSize: "28px" }} />
+                <Search sx={{ color: "#BCB9DB", fontSize: "clamp(22px,3vh,28px)" }} />
             </div>
             <input
-                className="w-10/12"
+                className="flex-1 min-w-0 px-[clamp(4px,0.8vw,10px)] text-[clamp(14px,1.1vw,16px)]"
                 style={{ outline: "none"}}
                 type="text"
                 value={userMessage}
@@ -33,7 +33,7 @@ export default function ChatInput({onMessageSubmit}) {
                 }}
             />
             <div className="flex items-center justify-center w-1/12 cursor-pointer">
-                <Mic sx={{ color: "#FFBD58", fontSize: "28px" }} />
+                <Mic sx={{ color: "#FFBD58", fontSize: "clamp(22px,3vh,28px)" }} />
             </div>
         </div>
     )
