@@ -14,9 +14,9 @@ const SectionHighlighter = ({ sectionName, isCompleted }) => {
         !isCompleted ? "text-[#606060]" : `${backgroundColorStyle} text-transparent bg-clip-text`;
 
     return (
-        <div className="flex flex-col items-center gap-2 px-1.5 cursor-pointer pt-4">
-            <div className={`py-1 w-full rounded-lg ${backgroundColorStyle}`} ></div>
-            <div className={`font-semibold leading-[28px] ${sectionNameColorStyle}`}>{sectionName}</div>
+        <div className="flex flex-col items-center gap-[clamp(4px,0.6vw,10px)] px-[clamp(2px,0.3vw,6px)] cursor-pointer pt-[clamp(6px,1vh,16px)]">
+            <div className={`py-[clamp(2px,0.5vh,6px)] w-[clamp(40px,10vw,180px)] rounded-lg ${backgroundColorStyle}`} ></div>
+            <div className={`font-semibold text-[clamp(12px,1vw,16px)] leading-[clamp(16px,2vw,24px)] ${sectionNameColorStyle}`}>{sectionName}</div>
         </div>
     )
 }
@@ -29,18 +29,18 @@ export default function Header({
     const completedSections = sectionOrderMap[activeFormSection];
 
     return (
-        <div className="flex h-[11%] py-1 px-10 items-center justify-between border-b-[1.2px] border-[#E7E7ED]">
+        <div className="flex h-[11%] py-[clamp(2px,0.5vh,8px)] px-[clamp(12px,2vw,40px)] items-center justify-between border-b-[1.2px] border-[#E7E7ED]">
             <div>
                 <div className="flex gap-4">
-                    <button className="border-[1.2px] border-[#E7E7ED] rounded-lg p-3 cursor-pointer">
-                        <KeyboardArrowLeft sx={{ color: "#888A97", fontSize: "26px" }} />
+                    <button className="border border-[#E7E7ED] rounded-lg p-[clamp(6px,0.8vw,12px)] cursor-pointer">
+                        <KeyboardArrowLeft sx={{ color: "#888A97", fontSize: "clamp(20px,2vw,26px)" }} />
                     </button>
 
-                    <div className="text-xl w-46">
+                    <div className="text-[clamp(16px,1.2vw,20px)] w-[clamp(120px,20vw,200px)]">
                         {
                             isEditingTitle ?
                                 <input
-                                    className="border-[1px] border-[#E7E7ED] h-full w-full px-4"
+                                    className="border border-[#E7E7ED] h-full w-full px-[clamp(6px,0.8vw,12px)]"
                                     value={listTitle}
                                     onChange={(e) => onListTitleChange(e.target.value)}
                                     onKeyDown={(e) => {
@@ -50,11 +50,11 @@ export default function Header({
                                     autoFocus
                                 /> :
                                 <div
-                                    className="flex items-center gap-2 h-full border-[1.2px] border-[#E7E7ED] rounded-lg px-3 py-1 "
+                                    className="flex items-center gap-[clamp(4px,0.5vw,8px)] h-full border border-[#E7E7ED] rounded-lg px-[clamp(6px,0.8vw,12px)] py-[clamp(2px,0.5vh,6px)]"
                                     onClick={() => setIsEditingTitle(true)}
                                 >
                                     <div className="truncate text-ellipsis w-full  ">{listTitle}</div>
-                                    <DriveFileRenameOutline sx={{ fontSize: "28px" }} />
+                                    <DriveFileRenameOutline sx={{ fontSize: "clamp(20px,2vw,28px)" }} />
                                 </div>
                         }
                     </div>
@@ -62,9 +62,9 @@ export default function Header({
             </div>
 
             
-                <ul className="flex w-[60%] justify-end pr-16 sm:pr-8">
+                <ul className="flex justify-end pl-[clamp(8px,2vw,40px)] pr-[clamp(8px,2vw,64px)] gap-[4px]">
                     {formSectionList.map((sectionName, index) => (
-                        <li key={sectionName} className="w-[22%]">
+                        <li key={sectionName}>
                             <SectionHighlighter
                                 sectionName={sectionName}
                                 isCompleted={index <= completedSections}
@@ -74,10 +74,10 @@ export default function Header({
                 </ul>
             
 
-            <div className="font-semibold text-lg">
-                <div className="flex gap-8">
-                    <button className="text-[#4F4F4F] cursor-pointer">Save</button>
-                    <button className="px-6 py-3 bg-gradient-to-r from-[#FFE74E] to-[#FFA81C] text-white rounded-md cursor-pointer">
+            <div className="font-semibold text-[clamp(12px,1vw,18px)]">
+                <div className="flex gap-[clamp(12px,2vw,32px)]">
+                    <button className="text-[#4F4F4F] text-[clamp(14px,1vw,16px)] cursor-pointer">Save</button>
+                    <button className="px-[clamp(12px,1.5vw,24px)] py-[clamp(6px,1vw,12px)] bg-gradient-to-r from-[#FFE74E] to-[#FFA81C] text-white rounded-md cursor-pointer">
                         Make Campaign
                     </button>
                 </div>

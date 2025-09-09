@@ -1,5 +1,4 @@
 import { ContentCopyOutlined, Replay } from "@mui/icons-material"
-import { Scrollbar } from "react-scrollbars-custom";
 
 const AgentMessage = ({ message }) => (
     <div className="flex flex-col gap-2 w-full text-[#52515C]">
@@ -13,7 +12,7 @@ const AgentMessage = ({ message }) => (
 
 const UserMessage = ({ message }) => (
     <div className="flex justify-end">
-        <div className=" bg-[#F8F8F8] py-4 px-8 rounded-xl text-[#2F2357] ">{message}</div>
+        <div className=" bg-[#F8F8F8] py-4 px-8 rounded-xl text-[#2F2357] max-w-[78%]">{message}</div>
     </div>
 )
 

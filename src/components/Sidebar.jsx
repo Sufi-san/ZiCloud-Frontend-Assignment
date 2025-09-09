@@ -13,7 +13,7 @@ const NavIcon = ({ pageName, isActivePage, onPageChange }) => {
             className="cursor-pointer"
             onClick={() => onPageChange(pageName)}
         >
-            <Icon sx={{ color: iconColor, fontSize: "28px" }} />
+            <Icon sx={{ color: iconColor, fontSize: "clamp(22px,15vh,28px)" }} />
         </div>
     );
 }
@@ -21,13 +21,16 @@ const NavIcon = ({ pageName, isActivePage, onPageChange }) => {
 export default function Sidebar({ activePage, onPageChange, pageList }) {
 
     return (
-        <div className="flex flex-col gap-40 px-8 py-12 bg-white overflow-scroll h-screen">
-            <div className="flex flex-col gap-16 items-center">
-                <div className="flex flex-col gap-12 items-center">
-                    <div><img src={osloIcon} /></div>
-                    <div className="rounded-2xl overflow-clip"><img src={profilePicture} /></div>
+        <div className="flex flex-col gap-[clamp(60px,16vh,160px)] px-10 py-[clamp(16px,12vh,48px)] bg-white overflow-y-auto h-screen">
+            <div className="flex flex-col gap-[clamp(36px,10vh,70px)] items-center">
+                <div className="flex flex-col gap-[clamp(26px,8vh,48px)] items-center">
+                    <div className="w-[clamp(12px,5vh,30px)]">
+                        <img src={osloIcon} className="w-full h-full object-contain" /> </div>
+                    <div className="rounded-2xl overflow-clip w-[clamp(18px,9vh,40px)]">
+                        <img src={profilePicture} className="w-full h-full object-cover" />
+                    </div>
                 </div>
-                <ul className="flex flex-col gap-10 ">
+                <ul className="flex flex-col gap-[clamp(18px,4vh,40px)] ">
                     {
                         pageList.map((pageName, index) =>
                             <li key={index}>
@@ -40,12 +43,12 @@ export default function Sidebar({ activePage, onPageChange, pageList }) {
                     }
                 </ul>
             </div>
-            <ul className="flex flex-col justify-between gap-10 items-center">
-                <li className="cursor-pointer" onClick={() => {console.log("Settings Clicked") }}>
-                    <SettingsOutlined sx={{ color: "#807CA3", fontSize: "28px" }} />
+            <ul className="flex flex-col justify-between gap-[clamp(18px,3vh,40px)] items-center">
+                <li className="cursor-pointer" onClick={() => { console.log("Settings Clicked") }}>
+                    <SettingsOutlined sx={{ color: "#807CA3", fontSize: "clamp(22px,15vh,28px)" }} />
                 </li>
-                <li className="cursor-pointer" onClick={() => {console.log("Logout Clicked")}}>
-                    <LogoutOutlined sx={{ color: "#807CA3", fontSize: "28px" }} />
+                <li className="cursor-pointer" onClick={() => { console.log("Logout Clicked") }}>
+                    <LogoutOutlined sx={{ color: "#807CA3", fontSize: "clamp(22px,15vh,28px)" }} />
                 </li>
             </ul>
         </div>
