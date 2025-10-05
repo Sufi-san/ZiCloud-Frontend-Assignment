@@ -13,6 +13,7 @@ const PageWrapper = ({ children }) => (
 const pageNames = ["home", "rocket", "edit", "people", "chart", "mail"];
 
 export default function App() {
+
   const [activePage, setActivePage] = useState("home");
 
   return (

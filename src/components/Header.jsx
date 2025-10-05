@@ -22,11 +22,13 @@ const SectionHighlighter = ({ sectionName, isCompleted }) => {
 }
 
 export default function Header({
-    activeFormSection, listTitle, onListTitleChange, formSectionList
+    activeFormSection, listTitle, onListTitleChange, formSectionList, formFields, onSubmitButtonClick
 }) {
 
     const [isEditingTitle, setIsEditingTitle] = useState(false);
     const completedSections = sectionOrderMap[activeFormSection];
+
+    console.log(formFields);
 
     return (
         <div className="flex h-[11%] py-[clamp(2px,0.5vh,8px)] px-[clamp(12px,2vw,40px)] items-center justify-between border-b-[1.2px] border-[#E7E7ED]">
@@ -61,23 +63,50 @@ export default function Header({
                 </div>
             </div>
 
-            
-                <ul className="flex justify-end pl-[clamp(8px,2vw,40px)] pr-[clamp(8px,2vw,64px)] gap-[4px]">
-                    {formSectionList.map((sectionName, index) => (
-                        <li key={sectionName}>
-                            <SectionHighlighter
-                                sectionName={sectionName}
-                                isCompleted={index <= completedSections}
-                            />
-                        </li>
-                    ))}
-                </ul>
-            
+
+            <ul className="flex justify-end pl-[clamp(8px,2vw,40px)] pr-[clamp(8px,2vw,64px)] gap-[4px]">
+                {formSectionList.map((sectionName, index) => (
+                    <li key={sectionName}>
+                        <SectionHighlighter
+                            sectionName={sectionName}
+                            isCompleted={index <= completedSections}
+                        />
+                    </li>
+                ))}
+            </ul>
+
 
             <div className="font-semibold text-[clamp(10px,1vw,18px)]">
                 <div className="flex gap-[clamp(12px,2vw,32px)]">
                     <button className="text-[#4F4F4F] text-[clamp(14px,1vw,16px)] cursor-pointer">Save</button>
-                    <button className="px-[clamp(10px,1.2vw,24px)] py-[clamp(4px,1vw,12px)] bg-gradient-to-r from-[#FFE74E] to-[#FFA81C] text-white rounded-md cursor-pointer">
+                    <button
+                        className="px-[clamp(10px,1.2vw,24px)] py-[clamp(4px,1vw,12px)] bg-gradient-to-r from-[#FFE74E] to-[#FFA81C] text-white rounded-md cursor-pointer"
+                        onClick={() => {
+                            onSubmitButtonClick();
+                            let resultString = "";
+                            let showSummary = true;
+
+                            Object.entries(formFields).forEach((entry) => {
+                                if(!showSummary) return;
+
+                                const formName = entry[0];
+                                const formFields = entry[1];
+                                resultString.concat(formName, ":");
+                                
+                                formFields.forEach((formField) => {
+                                    if(!formField.selected) {
+                                        showSummary = false;
+                                        return;
+                                    }
+                                    resultString = resultString.concat(`\n ${formField.field}: ${formField.selected}`);
+                                });
+                                
+                            });
+
+                            if(!showSummary) return;
+                            alert(resultString);
+                        }}
+                    >
                         Make Campaign
                     </button>
                 </div>
